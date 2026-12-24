@@ -267,10 +267,10 @@ def procesar_excel(ruta, puntos, zona, sobrescribir):
         if lugares:
             print(f"  Lugares en la zona (verifica que sea la finca): {', '.join(lugares[:6])}")
         if not en_zona:
-            print("  ⚠ La zona no contiene ningún punto. No se generó archivo.")
+            print("La zona no contiene ningún punto. No se generó archivo.")
             return
     else:
-        print("  ⚠ Sin zona: los TAG repetidos en varias fincas quedarán sin llenar,\n"
+        print("Sin zona: los TAG repetidos en varias fincas quedarán sin llenar,\n"
               "    y los que aparecen una sola vez podrían ser de otra finca.")
     ruta = Path(ruta)
     wb = openpyxl.load_workbook(ruta, keep_vba=ruta.suffix.lower() == ".xlsm")
