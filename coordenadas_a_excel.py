@@ -312,18 +312,18 @@ def procesar_excel(ruta, puntos, zona, sobrescribir):
         total_ok += ok
 
     if not hojas:
-        print(f"  ⚠ No encontré TAG, Latitud y Longitud en las primeras {FILAS_BUSQUEDA_ENCABEZADO} filas de "
+        print(f" No encontré TAG, Latitud y Longitud en las primeras {FILAS_BUSQUEDA_ENCABEZADO} filas de "
               "ninguna hoja. Si usas otro nombre, agrégalo a SINONIMOS_* al inicio del script.")
         return
     salida = ruta.with_name(f"{ruta.stem}_coordenadas{ruta.suffix}")
     wb.save(salida)
-    print(f"  ✔ {total_ok} filas actualizadas -> {salida.name}")
+    print(f"{total_ok} filas actualizadas -> {salida.name}")
     if ambiguos:
-        print(f"  ⚠ {len(ambiguos)} TAGs con varias ubicaciones, NO llenados (indica o reduce la zona):")
+        print(f"{len(ambiguos)} TAGs con varias ubicaciones, NO llenados (indica o reduce la zona):")
         for f in ambiguos:
             print(f"      {f}")
     if faltantes:
-        print(f"  ✘ {len(faltantes)} TAGs sin coordenada en {'la zona' if zona else 'el JSON'}:")
+        print(f" {len(faltantes)} TAGs sin coordenada en {'la zona' if zona else 'el JSON'}:")
         for f in faltantes:
             print(f"      {f}")
 
